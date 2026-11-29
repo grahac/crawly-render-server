@@ -304,7 +304,7 @@ if (process.env.MAX_CONCURRENCY) {
 
             servedRequests++;
             res.set('Content-Type', 'application/pdf');
-            res.send(pdfBuffer);
+            res.send(Buffer.from(pdfBuffer));
         } catch (err) {
             errorCount++;
             const elapsed = Date.now() - startTime;
