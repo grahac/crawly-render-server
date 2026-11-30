@@ -30,5 +30,9 @@ EXPOSE 3000
 
 # Set environment variables
 ENV CHROME_EXECUTABLE_PATH=/usr/bin/google-chrome
+# Run as the image's unprivileged "node" user so Chrome can keep its sandbox.
+# Chrome will not start as root unless the sandbox is disabled (--no-sandbox).
+USER node
+
 # Command to start your application
 CMD ["node", "cluster.js"]

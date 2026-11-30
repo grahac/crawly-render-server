@@ -31,12 +31,9 @@ app.post('/pdf', async (req, res) => {
   const launchOptions = {
     headless: true,
     args: [
-      '--no-sandbox',
       '--disable-gpu',
       '--disable-dev-shm-usage',
-      '--disable-setuid-sandbox',
       '--no-first-run',
-      '--no-zygote',
     ]
   };
 
@@ -127,12 +124,9 @@ app.post('/render', async (req, res) => {
     const launchOptions = {
       headless: true,
       args: [
-        '--no-sandbox',
         '--disable-gpu',
         '--disable-dev-shm-usage',
-        '--disable-setuid-sandbox',
         '--no-first-run',
-        '--no-zygote',
         '--deterministic-fetch',
         '--disable-features=IsolateOrigins',
         '--disable-site-isolation-trials',

@@ -21,12 +21,9 @@ setInterval(logServerStats, 60000);
 const launchOptions = {
     headless: true,
     args: [
-        '--no-sandbox',
         '--disable-gpu',
         '--disable-dev-shm-usage',
-        '--disable-setuid-sandbox',
         '--no-first-run',
-        '--no-zygote',
         '--deterministic-fetch',
         '--disable-features=IsolateOrigins',
         '--disable-site-isolation-trials',
@@ -262,7 +259,7 @@ if (process.env.MAX_CONCURRENCY) {
             const puppeteer = require('puppeteer');
             browser = await puppeteer.launch({
                 headless: true,
-                args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'],
+                args: ['--disable-gpu', '--disable-dev-shm-usage'],
                 ...(process.env.CHROME_EXECUTABLE_PATH && {
                     executablePath: process.env.CHROME_EXECUTABLE_PATH,
                 }),
