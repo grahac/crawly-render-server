@@ -17,7 +17,7 @@ const createTestServer = async (port) => {
     maxConcurrency: 1, // Use a single instance for testing
     puppeteerOptions: {
       headless: true,
-      args: ['--no-sandbox', '--disable-gpu'],
+      args: ['--disable-gpu'],
     },
   });
 
